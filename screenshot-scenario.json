@@ -1,0 +1,122 @@
+{
+  "_canvas": "tapFrac is [0.5 + (x - 540) / 1200, yFromTop / 2400]. The CanvasScaler matches on HEIGHT at a 1080x2400 reference, so the canvas is exactly 2400 units tall on every device and every y is exact; only x carries aspect drift, and it is solved at the midpoint of the 1080 and 1350 canvas widths. Every coordinate is read out of the const floats in the shipped C# by a layout mirror that proves each tap lands inside the control it names at BOTH widths - none of it is estimated from a picture.",
+  "_walk": "A fresh install opens pin 0 attempt 1, seed 104729, whose field the headless harness prints from the SHIPPED generator: C3R3 is solid 24, C2R3 is the pressure ridge and C2R1 is a deep hole. Replaying these exact taps on that seed gives daylight 180 -> 164 -> 127 -> 115 -> 119 and one checklist step signed off, with the session still running when the walk ends.",
+  "_safety": "Nothing drains but the clock, and at one unit a second a session where the player never taps anything lasts 180 seconds - so the board holds its state between steps and the walk cannot reach a result card early. If a tap misses, the idle backstop tests a cell itself after 27 seconds and then every 18, so the screen keeps changing instead of freezing; with taps about ten seconds apart it never fires inside this walk.",
+  "steps": [
+    {
+      "waitLoader": true,
+      "wait": 2.4,
+      "shot": "01_MenuScreen",
+      "screen": "Hub",
+      "_why": "the hub after the template splash hands over - the ice credits badge, the START EXPEDITION tile naming the next pin, the six routes and the three summary cards, each carrying its own empty state on a fresh install"
+    },
+    {
+      "tapFrac": [
+        0.7417,
+        0.1729
+      ],
+      "label": "PROGRESS",
+      "control": "Hub/ProgressTile",
+      "screen": "Hub",
+      "wait": 2.2,
+      "shot": "02_ProgressScreen",
+      "_why": "the lake chart: nine pins in three regions, only the first open and the other eight carrying a drawn padlock, with the stat row collapsed to its empty line because nothing has been filed yet"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.8917
+      ],
+      "label": "COLLECTION",
+      "control": "Progress/CollectionLink",
+      "screen": "Progress",
+      "wait": 2.2,
+      "shot": "03_CollectionScreen",
+      "_why": "five species cards as silhouettes with the region that would open each one, and the nine gear items with their prices and daylight bonuses"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.8375
+      ],
+      "label": "START EXPEDITION",
+      "control": "Collection/StartLink",
+      "screen": "Collection",
+      "wait": 3.0,
+      "shot": "04_GameScreen_Idle",
+      "_why": "the expedition opens on pin 0 attempt 1 (seed 104729): daylight 180, the six checklist chips at 0, the permanent control hint and thirty untested cells"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.4729
+      ],
+      "label": "ICE CELL C3 R3",
+      "control": "Expedition/Cell2_2",
+      "screen": "Game",
+      "wait": 2.6,
+      "shot": "05_GameScreen_Probe",
+      "_why": "a solid reading of 24 cm. The cell takes the solid colour and prints its number, the LOG SOLID chip moves to 1 of 4 and the meter drops to 164"
+    },
+    {
+      "tapFrac": [
+        0.3417,
+        0.4729
+      ],
+      "label": "ICE CELL C2 R3",
+      "control": "Expedition/Cell1_2",
+      "screen": "Game",
+      "wait": 2.6,
+      "shot": "06_GameScreen_Ridge",
+      "_why": "a pressure ridge: the board shakes, the screen takes a red wash, the cell locks out and the meter falls from 164 to 127 - the one event that takes something away"
+    },
+    {
+      "tapFrac": [
+        0.3417,
+        0.3146
+      ],
+      "label": "ICE CELL C2 R1",
+      "control": "Expedition/Cell1_0",
+      "screen": "Game",
+      "wait": 2.6,
+      "shot": "07_GameScreen_Deep",
+      "_why": "a deep hole reading 27 cm. It is the only legal auger target, so the DRILL key wakes from its sealed grey to cyan - the enabled state a screenshot shows"
+    },
+    {
+      "tapFrac": [
+        0.2167,
+        0.8
+      ],
+      "label": "DRILL",
+      "control": "Expedition/DrillKey",
+      "screen": "Game",
+      "wait": 2.8,
+      "shot": "08_GameScreen_Drill",
+      "_why": "the auger opens the hole with a spin, the DRILL DEEP chip flips green and punches, and signing a step off pays 20 daylight back: 115 up to 119"
+    },
+    {
+      "tapFrac": [
+        0.8567,
+        0.0875
+      ],
+      "label": "PAUSE",
+      "control": "Expedition/PauseKey",
+      "screen": "Game",
+      "wait": 2.2,
+      "shot": "09_PauseCard",
+      "_why": "the pause card over the darkened field, in the game's own words: the clock held at its live value and the steps signed off so far, then RESUME and END EXPEDITION"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.585
+      ],
+      "label": "END EXPEDITION",
+      "control": "ModalCard/Key1of2",
+      "screen": "PauseCard",
+      "wait": 2.4,
+      "shot": "10_ResultScreen",
+      "_why": "walking off the ice is a real outcome with its own words: the credits earned, the four figures of the attempt and the six checklist lines each with a drawn tick or cross, then LOG AGAIN and MENU"
+    }
+  ]
+}
